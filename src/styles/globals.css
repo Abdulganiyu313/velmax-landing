@@ -1,8 +1,9 @@
-/* --- VELMAX GLOBAL STYLES --- */
+/* ---------------- VELMAX GLOBAL THEME ---------------- */
 :root {
   --velmax-primary: #0f172a;
   --velmax-accent: #22c55e;
   --velmax-sand: #f5f3ee;
+  --velmax-gray: #555;
 }
 
 html,
@@ -15,154 +16,154 @@ body {
   color: var(--velmax-primary);
 }
 
+h1,
+h2,
+h3 {
+  font-family: "Poppins", sans-serif;
+}
+
 a {
   color: var(--velmax-accent);
   text-decoration: none;
 }
-
 a:hover {
   text-decoration: underline;
 }
 
-button {
+button,
+.btn-accent {
   cursor: pointer;
-  transition: all 0.15s ease-in-out;
+  background: var(--velmax-accent);
+  color: #fff;
+  padding: 0.7rem 1.4rem;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+button:hover,
+.btn-accent:hover {
+  background: #16a34a;
 }
 
-section {
-  padding: 4rem 1rem;
-  max-width: 1200px;
-  margin: auto;
-}
-
-.card {
-  background: white;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  padding: 1.5rem;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-}
+/* ---------------- NAVBAR ---------------- */
 .navbar {
   background: white;
   border-bottom: 1px solid #e5e7eb;
   position: fixed;
   width: 100%;
   z-index: 1000;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
 }
 .navbar-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 2rem;
+  padding: 1rem 3rem;
   max-width: 1200px;
   margin: auto;
 }
-.logo {
-  font-weight: 700;
-  color: var(--velmax-primary);
-  font-size: 1.2rem;
-  text-decoration: none;
+.logo-img {
+  width: 150px;
+  height: auto;
 }
 .menu {
   display: flex;
-  gap: 1.5rem;
+  align-items: center;
+  gap: 2rem;
+  font-size: 0.95rem;
 }
 .menu a {
   color: var(--velmax-primary);
+  font-weight: 500;
 }
 .menu a:hover {
   color: var(--velmax-accent);
 }
-.btn-accent {
-  background: var(--velmax-accent);
-  color: white;
-  padding: 0.5rem 1rem;
-  border-radius: 6px;
-  text-decoration: none;
-}
-.menu-toggle {
-  display: none;
-}
-@media (max-width: 768px) {
-  .menu {
-    display: none;
-    flex-direction: column;
-  }
-  .menu.open {
-    display: flex;
-  }
-  .menu-toggle {
-    display: block;
-    background: none;
-    border: none;
-    font-size: 1.5rem;
-    color: var(--velmax-primary);
-  }
-}
+
+/* ---------------- HERO ---------------- */
 .hero {
+  position: relative;
   text-align: center;
-  padding: 8rem 2rem 5rem;
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: url("/assets/hero.jpg") center/cover no-repeat;
+  color: white;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  padding: 2rem;
 }
 .hero h1 {
-  font-size: 2.5rem;
+  font-size: 3rem;
   font-weight: 700;
-  color: var(--velmax-primary);
+  margin-bottom: 1rem;
 }
 .hero p {
-  color: #555;
-  max-width: 600px;
-  margin: 1rem auto 2rem;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #f0f0f0;
+  margin-bottom: 2rem;
+}
+.hero .btn-accent {
+  font-size: 1rem;
+  padding: 0.8rem 1.8rem;
+}
+
+/* ---------------- SECTIONS ---------------- */
+section {
+  padding: 6rem 2rem;
+  max-width: 1200px;
+  margin: auto;
 }
 h2 {
   text-align: center;
   font-size: 2rem;
-  margin-bottom: 2rem;
   color: var(--velmax-primary);
+  margin-bottom: 2rem;
 }
+
+/* ---------------- VALUE CARDS ---------------- */
 .cards {
   display: grid;
-  gap: 1.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+.card {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease;
+}
+.card:hover {
+  transform: translateY(-5px);
 }
 .card h3 {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.8rem;
   color: var(--velmax-primary);
 }
 .card p {
-  color: #555;
+  color: var(--velmax-gray);
 }
-.steps {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1.5rem;
-  text-align: center;
-}
-.steps h3 {
-  color: var(--velmax-accent);
-  font-size: 1.2rem;
-  margin-bottom: 0.3rem;
-}
-.faq {
-  max-width: 700px;
-  margin: auto;
-}
-summary {
-  cursor: pointer;
-  font-weight: 600;
-  color: var(--velmax-primary);
-}
-summary:hover {
-  color: var(--velmax-accent);
-}
-details p {
-  margin-top: 0.5rem;
-  color: #555;
-}
+
+/* ---------------- FOOTER ---------------- */
 .footer {
   background: var(--velmax-primary);
   color: white;
   text-align: center;
-  padding: 2rem;
+  padding: 3rem 2rem;
 }
 .footer-links {
   margin-top: 1rem;
@@ -171,9 +172,25 @@ details p {
   gap: 2rem;
 }
 .footer-links a {
-  color: white;
-  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
 }
 .footer-links a:hover {
-  text-decoration: underline;
+  color: var(--velmax-accent);
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+  .hero p {
+    font-size: 1rem;
+  }
+  .navbar-container {
+    padding: 1rem 1.5rem;
+  }
+  .logo-img {
+    width: 130px;
+  }
 }

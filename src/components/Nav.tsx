@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 
 export function Nav() {
@@ -9,7 +10,14 @@ export function Nav() {
     <nav className="navbar">
       <div className="navbar-container">
         <Link href="/" className="logo">
-          VELMAX
+          <Image
+            src="/assets/Logo.jpg"
+            alt="VELMAX Agritech Logo"
+            width={150}
+            height={60}
+            className="logo-img"
+            priority
+          />
         </Link>
         <button className="menu-toggle" onClick={() => setOpen(!open)}>
           ☰
